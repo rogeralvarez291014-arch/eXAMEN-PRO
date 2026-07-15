@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Gran Semifinal: Argentina vs Inglaterra</title>
+    <style>
+        /* --- DISEÑO VISUAL CON CSS --- */
+        :root {
+            --arg-blue: #74ACDF;
+            --arg-white: #FFFFFF;
+            --arg-sun: #F6B40E;
+            --eng-red: #CE1126;
+            --eng-white: #FFFFFF;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+            overflow-x: hidden; /* Evitar scroll horizontal por las estrellas */
+        }
+
+        /* Encabezado con los colores de ambos países */
+        header {
+            background: linear-gradient(135deg, var(--arg-blue) 0%, #3b82f6 30%, #0f172a 50%, #b91c1c 70%, var(--eng-red) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--arg-sun);
+            position: relative;
+        }
+
+        /* Título Principal */
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+            margin-bottom: 10px;
+        }
+
+        /* Descripción del sitio */
+        .descripcion {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            font-weight: 300;
+        }
+
+        /* Sección de Contenido */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .versus-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Estilo Argentina */
+        .argentina {
+            border-top: 8px solid var(--arg-blue);
+        }
+        /* Estilo Inglaterra */
+        .england {
+            border-top: 8px solid var(--eng-red);
+        }
+
+        /* Banderas CSS */
+        .flag-box {
+            width: 120px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flag-arg {
+            background: linear-gradient(to bottom, #74ACDF 33%, #FFFFFF 33%, #FFFFFF 66%, #74ACDF 66%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flag-arg::after {
+            content: '☀️';
+            font-size: 20px;
+        }
+
+        .flag-eng {
+            background: #FFFFFF;
+        }
+        .flag-eng::before {
+            content: '';
+            position: absolute;
+            background: var(--eng-red);
+            width: 100%;
+            height: 16px;
+            top: calc(50% - 8px);
+            left: 0;
+        }
+        .flag-eng::after {
+            content: '';
+            position: absolute;
+            background: var(--eng-red);
+            width: 16px;
+            height: 100%;
+            left: calc(50% - 8px);
+            top: 0;
+        }
+
+        .vs-divider {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--arg-sun);
+            text-shadow: 0 0 10px rgba(246, 180, 14, 0.5);
+        }
+
+        /* Botón Interactivo */
+        .btn-interactivo {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 10px auto;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #121212;
+            background: linear-gradient(90deg, var(--arg-blue), var(--arg-sun), var(--eng-red));
+            background-size: 200% auto;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(246, 180, 14, 0.4);
+            transition: 0.5s ease;
+        }
+
+        .btn-interactivo:hover {
+            background-position: right center;
+            transform: scale(1.05);
+        }
+
+        /* Texto de la predicción elegida */
+        #texto-prediccion {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            min-height: 28px;
+            color: var(--arg-sun);
+        }
+
+        /* Sección Ruleta */
+        .ruleta-section {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 50px;
+            position: relative; /* Para el contenedor de estrellas */
+        }
+
+        .ruleta-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 30px auto;
+        }
+
+        /* Flecha indicadora de la ruleta */
+        .flecha {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; 
+            height: 0; 
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid #ffeb3b;
+            z-index: 10;
+            filter: drop-shadow(0px 2px 5px rgba(0,0,0,0.5));
+        }
+
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-girar {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            background-color: var(--arg-sun);
+            color: #121212;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn-girar:hover {
+            background-color: #fff;
+        }
+
+        #resultado-ruleta {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- ESTILOS DE LAS ESTRELLAS --- */
+        #contenedor-estrellas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* No interrumpir clics */
+            overflow: hidden;
+            border-radius: 20px;
+            z-index: 5;
+        }
+
+        .estrella-particula {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: explosionEstrella 1.5s ease-out forwards;
+        }
+
+        @keyframes explosionEstrella {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* --- ESTILOS DE LA VENTANA MODAL (ELEGIR EQUIPO) --- */
+        .modal {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.85); /* Fondo oscuro translúcido */
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex; /* Mostrar como flex para centrar */
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+            border: 2px solid var(--arg-sun);
+            animation: aparecerModal 0.3s ease;
+        }
+
+        @keyframes aparecerModal {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-team-option {
+            flex: 1;
+            padding: 20px 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-opt-arg {
+            background: linear-gradient(135deg, var(--arg-blue), #ffffff);
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(116, 172, 223, 0.2);
+        }
+
+        .btn-opt-eng {
+            background: linear-gradient(135deg, #ffffff, var(--eng-red));
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(206, 17, 38, 0.2);
+        }
+
+        .btn-team-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-modal-close {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .btn-modal-close:hover {
+            color: var(--text-light);
+        }
+
+        /* Pie de página (Contacto y Redes Ficticias) */
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #090d16;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--arg-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--eng-red);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>La Gran Semifinal</h1>
+        <p class="descripcion">
+            El partido del siglo vuelve a encender pasiones. Dos gigantes con historia y rivalidad eterna se miden por un pase a la gran final. ¡Vive la emoción de Argentina vs Inglaterra!
+        </p>
+    </header>
+
+    <div class="container">
+        
+        <section class="versus-container">
+            <div class="team-card argentina">
+                <div class="flag-box flag-arg"></div>
+                <h2>Argentina</h2>
+                <p style="margin-top: 10px; color: #94a3b8;">La Albiceleste llega con la mística intacta, juego letal y el corazón de millones empujando.</p>
+            </div>
+
+            <div class="vs-divider">VS</div>
+
+            <div class="team-card england">
+                <div class="flag-box flag-eng"></div>
+                <h2>Inglaterra</h2>
+                <p style="margin-top: 10px; color: #94a3b8;">Los creadores del fútbol traen potencia, velocidad y solidez táctica decididos a reclamar gloria.</p>
+            </div>
+        </section>
+
+        <div style="text-align: center;">
+            <button id="btnMensaje" class="btn-interactivo">¡Establecer Predicción!</button>
+            <div id="texto-prediccion">Aún no has hecho tu predicción</div>
+        </div>
+
+        <section class="ruleta-section">
+            <div id="contenedor-estrellas"></div>
+
+            <h2>La Ruleta del Destino</h2>
+            <p>¿Quién se llevará la victoria según la suerte? ¡Gira la ruleta intercalada!</p>
+            
+            <div class="ruleta-container">
+                <div class="flecha"></div>
+                <canvas id="canvasRuleta" width="300" height="300"></canvas>
+            </div>
+            
+            <button id="btnGirar" class="btn-girar">¡Girar Ruleta!</button>
+            <div id="resultado-ruleta">Haz clic en girar...</div>
+        </section>
+
+    </div>
+
+    <div id="modalPrediccion" class="modal">
+        <div class="modal-content">
+            <h3>¿Quién ganará?</h3>
+            <p>Elige al equipo que crees que se llevará la victoria hoy</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-team-option btn-opt-arg" onclick="seleccionarPrediccion('Argentina', '🇦🇷', '#74ACDF')">
+                    <div class="flag-box flag-arg" style="width: 100px; height: 66px; margin: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.2);"></div>
+                    <span>Argentina</span>
+                </button>
+                
+                <button class="btn-team-option btn-opt-eng" onclick="seleccionarPrediccion('Inglaterra', '🏴󠁧󠁢󠁥󠁮󠁧󠁿', '#CE1126')">
+                    <div class="flag-box flag-eng" style="width: 100px; height: 66px; margin: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.2); position: relative;"></div>
+                    <span>Inglaterra</span>
+                </button>
+            </div>
+            
+            <button id="btnCerrarModal" class="btn-modal-close">Cancelar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contacto Ficticio: <a href="mailto:contacto@semifinalhistorica.com">contacto@semifinalhistorica.com</a></p>
+        <p>Síguenos: <a href="#facebook">@SemifinalHistorica_OK</a> | #ArgVsEng</p>
+    </footer>
+
+    <script>
+        // 1. Lógica de la Ventana Modal para la Predicción
+        const modal = document.getElementById('modalPrediccion');
+        const btnAbrirModal = document.getElementById('btnMensaje');
+        const btnCerrarModal = document.getElementById('btnCerrarModal');
+        const textoPrediccion = document.getElementById('texto-prediccion');
+
+        // Abrir Modal
+        btnAbrirModal.addEventListener('click', () => {
+            modal.classList.add('show');
+        });
+
+        // Cerrar Modal
+        btnCerrarModal.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+
+        // Cerrar al hacer clic fuera de la caja del modal
+        window.addEventListener('click', (evento) => {
+            if (evento.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+        // Registrar Selección de Predicción
+        function seleccionarPrediccion(equipo, bandera, colorHex) {
+            textoPrediccion.innerHTML = `Tu predicción: <span style="color: ${colorHex}">${equipo} ${bandera}</span>`;
+            modal.classList.remove('show');
+            alert(`🏆 Predicción registrada: ¡Has apostado por ${equipo}! Veamos qué dice la ruleta.`);
+        }
+
+        // 2. Lógica de la Ruleta
+        const canvas = document.getElementById('canvasRuleta');
+        const ctx = canvas.getContext('2d');
+        const btnGirar = document.getElementById('btnGirar');
+        const resultadoTexto = document.getElementById('resultado-ruleta');
+        const contenedorEstrellas = document.getElementById('contenedor-estrellas');
+
+        // Segmentos intercalados con información de colores para las estrellas
+        const segmentos = [
+            { pais: "Argentina", color: "#74ACDF", estrellaColor1: "#74ACDF", estrellaColor2: "#F6B40E" },
+            { pais: "Inglaterra", color: "#CE1126", estrellaColor1: "#CE1126", estrellaColor2: "#FFFFFF" },
+            { pais: "Argentina", color: "#FFFFFF", estrellaColor1: "#74ACDF", estrellaColor2: "#FFFFFF" },
+            { pais: "Inglaterra", color: "#FFFFFF", estrellaColor1: "#CE1126", estrellaColor2: "#FFFFFF" },
+            { pais: "Argentina", color: "#74ACDF", estrellaColor1: "#74ACDF", estrellaColor2: "#F6B40E" },
+            { pais: "Inglaterra", color: "#CE1126", estrellaColor1: "#CE1126", estrellaColor2: "#FFFFFF" },
+            { pais: "Argentina", color: "#FFFFFF", estrellaColor1: "#74ACDF", estrellaColor2: "#FFFFFF" },
+            { pais: "Inglaterra", color: "#FFFFFF", estrellaColor1: "#CE1126", estrellaColor2: "#FFFFFF" }
+        ];
+
+        const numSegmentos = segmentos.length;
+        const anguloSegmento = (2 * Math.PI) / numSegmentos;
+        let anguloActual = 0;
+        let estaGirando = false;
+
+        function dibujarRuleta() {
+            const radio = canvas.width / 2;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSegmentos; i++) {
+                const anguloInicio = anguloActual + i * anguloSegmento;
+                const anguloFin = anguloInicio + anguloSegmento;
+
+                ctx.beginPath();
+                ctx.moveTo(radio, radio);
+                ctx.arc(radio, radio, radio, anguloInicio, anguloFin);
+                ctx.fillStyle = segmentos[i].color;
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#1e293b';
+                ctx.stroke();
+
+                // Texto de cada sección
+                ctx.save();
+                ctx.translate(radio, radio);
+                ctx.rotate(anguloInicio + anguloSegmento / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = (segmentos[i].color === "#FFFFFF") ? "#121212" : "#FFFFFF";
+                ctx.font = "bold 12px Poppins";
+                ctx.fillText(segmentos[i].pais, radio - 15, 4);
+                ctx.restore();
+            }
+
+            // Centro de la ruleta
+            ctx.beginPath();
+            ctx.arc(radio, radio, 20, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.strokeStyle = '#F6B40E';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        dibujarRuleta();
+
+        btnGirar.addEventListener('click', () => {
+            if (estaGirando) return;
+            estaGirando = true;
+            resultadoTexto.textContent = "¡Girando el destino!... 🔄";
+            resultadoTexto.style.color = "white";
+            resultadoTexto.style.transform = "scale(1)";
+            contenedorEstrellas.innerHTML = ''; // Limpiar estrellas anteriores
+
+            let velocidad = Math.random() * 0.3 + 0.4;
+            let desaceleracion = 0.985;
+
+            function animarGiro() {
+                anguloActual += velocidad;
+                velocidad *= desaceleracion;
+                dibujarRuleta();
+
+                if (velocidad > 0.002) {
+                    requestAnimationFrame(animarGiro);
+                } else {
+                    estaGirando = false;
+                    calcularGanador();
+                }
+            }
+            animarGiro();
+        });
+
+        // Función para crear la explosión de estrellas
+        function lanzarEstrellas(ganadorInfo) {
+            const numeroEstrellas = 40;
+
+            for (let i = 0; i < numeroEstrellas; i++) {
+                const estrella = document.createElement('div');
+                estrella.classList.add('estrella-particula');
+                
+                const tiposEstrellas = ['★', '🌟', '✨', '✯'];
+                estrella.innerText = tiposEstrellas[Math.floor(Math.random() * tiposEstrellas.length)];
+                
+                // Color de la estrella según el ganador
+                estrella.style.color = (Math.random() > 0.5) ? ganadorInfo.estrellaColor1 : ganadorInfo.estrellaColor2;
+
+                estrella.style.left = `50%`;
+                estrella.style.top = `50%`;
+
+                const anguloExplosion = Math.random() * Math.PI * 2;
+                const distanciaTotal = 100 + Math.random() * 200;
+                
+                const tx = Math.cos(anguloExplosion) * distanciaTotal;
+                const ty = Math.sin(anguloExplosion) * distanciaTotal;
+                const rotacion = (Math.random() - 0.5) * 1000;
+
+                estrella.style.setProperty('--tx', `${tx}px`);
+                estrella.style.setProperty('--ty', `${ty}px`);
+                estrella.style.setProperty('--rot', `${rotacion}deg`);
+
+                const tamaño = 15 + Math.random() * 20;
+                estrella.style.fontSize = `${tamaño}px`;
+                estrella.style.animationDelay = `${Math.random() * 0.2}s`;
+
+                contenedorEstrellas.appendChild(estrella);
+            }
+
+            // Limpiar del DOM al finalizar la animación
+            setTimeout(() => {
+                contenedorEstrellas.innerHTML = '';
+            }, 1600);
+        }
+
+        function calcularGanador() {
+            const anguloNormalizado = (anguloActual + Math.PI / 2) % (2 * Math.PI);
+            const indiceGanador = numSegmentos - 1 - Math.floor(anguloNormalizado / anguloSegmento);
+            const ganadorFinal = segmentos[indiceGanador % numSegmentos];
+
+            if (ganadorFinal.pais === "Argentina") {
+                resultadoTexto.innerHTML = `🇦🇷 ¡El destino elige a <span style="color: #74ACDF">ARGENTINA</span>! ⭐`;
+                resultadoTexto.style.color = "#74ACDF";
+            } else {
+                resultadoTexto.innerHTML = `🏴\u200d󠁢󠁥󠁮󠁧󠁿 ¡El destino elige a <span style="color: #CE1126">INGLATERRA</span>! 🦁`;
+                resultadoTexto.style.color = "#CE1126";
+            }
+            
+            resultadoTexto.style.transform = "scale(1.2)";
+            lanzarEstrellas(ganadorFinal);
+        }
+    </script>
+</body>
+</html>
